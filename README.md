@@ -8,7 +8,7 @@ mcedit ~/notizen.md
 mcedit -v build.log
 ```
 
-`./scripts/bundle.sh` erzeugt `build/Moonlight Edit.app`, `./scripts/install.sh` installiert sie nach `/Applications/Moonlight Edit.app` und das Kommando `mcedit` nach `~/.local/bin`. `mcedit <Datei>…` öffnet zum Bearbeiten, eine noch nicht vorhandene Datei entsteht beim ersten Sichern; `mcedit -v <Datei>…` öffnet schreibgeschützt im Viewer. Während der Entwicklung: `swift run MCEdit <Datei>`. Tests: `swift test`. Läuft ab macOS 14.
+`./scripts/bundle.sh` erzeugt `build/Moonlight Edit.app`, `./scripts/install.sh` installiert sie nach `/Applications/Moonlight Edit.app` und das Kommando `mcedit` nach `~/.local/bin`. `mcedit <Datei>…` öffnet zum Bearbeiten, eine noch nicht vorhandene Datei entsteht beim ersten Sichern; `mcedit -v <Datei>…` öffnet schreibgeschützt im Viewer. Release-DMG: `MCEDIT_SIGN_IDENTITY="Developer ID Application: …" MCEDIT_NOTARY_PROFILE=<notarytool-Profil> ./scripts/dist.sh` baut, signiert und notarisiert `build/mcedit.dmg`. Während der Entwicklung: `swift run MCEdit <Datei>`. Tests: `swift test`. Läuft ab macOS 14.
 
 `./scripts/install.sh` ersetzt ein vorhandenes `~/.local/bin/mcedit` aus Moonlight Commander. Das `install.sh` von Moonlight Commander lässt dieses `mcedit` danach in Ruhe.
 
