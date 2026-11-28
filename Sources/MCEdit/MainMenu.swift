@@ -15,6 +15,12 @@ enum MainMenu {
     private static func appMenu() -> NSMenu {
         let menu = NSMenu(title: "Moonlight Edit")
         menu.addItem(item(localized("Über Moonlight Edit"), #selector(NSApplication.orderFrontStandardAboutPanel(_:))))
+        let updates = item(localized("Nach Updates suchen …"), #selector(UpdateNotifier.checkNow))
+        updates.target = UpdateNotifier.shared
+        menu.addItem(updates)
+        let onLaunch = item(localized("Beim Start nach Updates suchen"), #selector(UpdateNotifier.toggleCheckOnLaunch(_:)))
+        onLaunch.target = UpdateNotifier.shared
+        menu.addItem(onLaunch)
         menu.addItem(.separator())
         menu.addItem(item(localized("Moonlight Edit ausblenden"), #selector(NSApplication.hide(_:)), "h"))
         menu.addItem(item(localized("Andere ausblenden"), #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option]))

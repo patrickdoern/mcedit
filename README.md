@@ -14,7 +14,7 @@ mcedit -v build.log
 
 Tasten im Editor: F1 Hilfe, F2 Sichern, F3 Block markieren, F4 Ersetzen, F5 Block kopieren, F6 Block verschieben, F7 Suchen (⇧F7 weiter), F8 Block löschen, F9 Vorschau bei Markdown und HTML, Ctrl-Y Zeile löschen, F10/Esc Ende. In der Vorschau ist der Text nicht bearbeitbar, F9 oder Esc führt zurück an dieselbe Stelle; gezeigt wird auch der noch nicht gesicherte Stand. Im Viewer: F2 Umbruch, F4 Hex, F5 Gehe zu Zeile, F8 Codierung, F9 Vorschau.
 
-Farbschema (Norton Blau, Dunkel, Hell) im Menü „Ansicht“. Die Oberfläche folgt der Systemsprache (Deutsch oder Englisch).
+Farbschema (Norton Blau, Dunkel, Hell) im Menü „Ansicht“. Nach Rückfrage beim ersten Start sucht die App höchstens einmal am Tag über die GitHub-Release-API nach einer neueren Version und zeigt dann nur einen Hinweis; im Menü „Moonlight Edit“ lässt sich das abschalten oder von Hand prüfen. Die Oberfläche folgt der Systemsprache (Deutsch oder Englisch).
 
 Das Icon liegt als Vorlage in `scripts/icon/logo.png`; `./scripts/make-icon.sh` erzeugt daraus `Sources/MCEdit/Resources/AppIcon.icns`.
 

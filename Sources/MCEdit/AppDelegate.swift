@@ -10,6 +10,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         CommandLine.arguments.dropFirst().filter { !$0.hasPrefix("-") }.forEach { open(path: URL(fileURLWithPath: ($0 as NSString).expandingTildeInPath).path, readOnly: false) }
         NSApp.activate(ignoringOtherApps: true)
         DispatchQueue.main.async { [self] in
+            UpdateNotifier.shared.checkOnLaunch()
             guard editors.isEmpty else { return }
             openFile(nil)
             if editors.isEmpty { NSApp.terminate(nil) }
