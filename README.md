@@ -1,0 +1,19 @@
+# Moonlight Edit
+
+Eigenständiger Texteditor im Norton-/mcedit-Stil für macOS (AppKit), abgespalten aus dem Editor von [Moonlight Commander](https://github.com/patrickdoern/mc). Syntaxhervorhebung, Suchen und Ersetzen mit Regex, Blockbefehle über F3/F5/F6/F8, Wechsel der Codierung, Hex-Ansicht und Markdown-/HTML-Vorschau im Viewer-Modus.
+
+```bash
+./scripts/install.sh
+mcedit ~/notizen.md
+mcedit -v build.log
+```
+
+`./scripts/bundle.sh` erzeugt `build/Moonlight Edit.app`, `./scripts/install.sh` installiert sie nach `/Applications/Moonlight Edit.app` und das Kommando `mcedit` nach `~/.local/bin`. `mcedit <Datei>…` öffnet zum Bearbeiten, eine noch nicht vorhandene Datei entsteht beim ersten Sichern; `mcedit -v <Datei>…` öffnet schreibgeschützt im Viewer. Während der Entwicklung: `swift run MCEdit <Datei>`. Tests: `swift test`. Läuft ab macOS 14.
+
+`./scripts/install.sh` ersetzt ein vorhandenes `~/.local/bin/mcedit` aus Moonlight Commander. Das `install.sh` von Moonlight Commander installiert sein eigenes `mcedit` wieder an dieselbe Stelle; danach `install -m 755 scripts/mcedit ~/.local/bin/` aus diesem Repo erneut ausführen.
+
+Tasten im Editor: F1 Hilfe, F2 Sichern, F3 Block markieren, F4 Ersetzen, F5 Block kopieren, F6 Block verschieben, F7 Suchen (⇧F7 weiter), F8 Block löschen, Ctrl-Y Zeile löschen, F10/Esc Ende. Im Viewer: F2 Umbruch, F4 Hex, F5 Gehe zu Zeile, F8 Codierung, F9 Vorschau.
+
+Farbschema (Norton Blau, Dunkel, Hell) im Menü „Ansicht“. Die Oberfläche folgt der Systemsprache (Deutsch oder Englisch).
+
+Entscheidungen stehen in [docs/adr](docs/adr/README.md).

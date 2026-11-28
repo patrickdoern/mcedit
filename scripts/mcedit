@@ -1,0 +1,44 @@
+#!/bin/zsh
+app="/Applications/Moonlight Edit.app"
+language() {
+    local line code
+    for line in "${(@f)$(defaults read -g AppleLanguages 2>/dev/null)}"; do
+        line="${line//[][(),\" ]/}"
+        code="${(L)line%%[-_]*}"
+        [[ "$code" == (de|en) ]] && { echo "$code"; return; }
+    done
+    echo en
+}
+fail() {
+    if [[ "$(language)" == de ]]; then echo "$1" >&2; else echo "$2" >&2; fi
+    exit 1
+}
+encode() {
+    local LC_ALL=C text=$1 result= character
+    local -i index
+    for (( index = 1; index <= ${#text}; index++ )); do
+        character=$text[index]
+        if [[ $character == [A-Za-z0-9._~-] ]]; then result+=$character; else result+=$(printf '%%%02X' "'$character"); fi
+    done
+    print -r -- $result
+}
+if [[ ! -d "$app" ]]; then
+    fail "mcedit: Moonlight Edit ist nicht installiert ($app)" "mcedit: Moonlight Edit is not installed ($app)"
+fi
+action=edit
+if [[ "${1:-}" == -v ]]; then
+    action=view
+    shift
+fi
+if (( $# == 0 )); then
+    fail "Aufruf: mcedit [-v] <Datei>..." "Usage: mcedit [-v] <file>..."
+fi
+query=""
+for argument in "$@"; do
+    if [[ -d "$argument" ]]; then
+        fail "mcedit: $argument ist ein Ordner" "mcedit: $argument is a directory"
+    fi
+    encoded="$(encode "${argument:A}")"
+    query+="${query:+&}path=$encoded"
+done
+exec open "moonlight-edit://$action?$query"
