@@ -16,4 +16,6 @@ Tasten im Editor: F1 Hilfe, F2 Sichern, F3 Block markieren, F4 Ersetzen, F5 Bloc
 
 Farbschema (Norton Blau, Dunkel, Hell) im Menü „Ansicht“. Die Oberfläche folgt der Systemsprache (Deutsch oder Englisch).
 
+Das Icon liegt als Vorlage in `scripts/icon/logo.png`; `./scripts/make-icon.sh` erzeugt daraus `Sources/MCEdit/Resources/AppIcon.icns`.
+
 Entscheidungen stehen in [docs/adr](docs/adr/README.md).
