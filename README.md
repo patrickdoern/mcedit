@@ -18,4 +18,8 @@ Farbschema (Norton Blau, Dunkel, Hell) im Menü „Ansicht“. Nach Rückfrage b
 
 Das Icon liegt als Vorlage in `scripts/icon/logo.png`; `./scripts/make-icon.sh` erzeugt daraus `Sources/MCEdit/Resources/AppIcon.icns`.
 
+## Moonlight Commander
+
+Moonlight Edit stammt aus [Moonlight Commander](https://github.com/patrickdoern/mc), dem Zwei-Panel-Dateimanager im Stil des Norton Commander für macOS mit SFTP, FTP/FTPS, SMB-Freigaben und Direktverbindung zwischen zwei Macs. Dort ist derselbe Editor mit F4 eingebaut. [Webseite](https://moonlight-commander.org) · [Download (DMG, signiert und notarisiert)](https://github.com/patrickdoern/mc/releases/latest)
+
 Entscheidungen stehen in [docs/adr](docs/adr/README.md).
