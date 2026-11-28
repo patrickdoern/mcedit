@@ -1,6 +1,6 @@
 # Moonlight Edit
 
-Eigenständiger Texteditor im Norton-/mcedit-Stil für macOS (AppKit), abgespalten aus dem Editor von [Moonlight Commander](https://github.com/patrickdoern/mc). Syntaxhervorhebung, Suchen und Ersetzen mit Regex, Blockbefehle über F3/F5/F6/F8, Wechsel der Codierung, Hex-Ansicht und Markdown-/HTML-Vorschau im Viewer-Modus.
+Eigenständiger Texteditor im Norton-/mcedit-Stil für macOS (AppKit), abgespalten aus dem Editor von [Moonlight Commander](https://github.com/patrickdoern/mc). Syntaxhervorhebung, Suchen und Ersetzen mit Regex, Blockbefehle über F3/F5/F6/F8, Wechsel der Codierung, Hex-Ansicht im Viewer-Modus und Markdown-/HTML-Vorschau.
 
 ```bash
 ./scripts/install.sh
@@ -12,7 +12,7 @@ mcedit -v build.log
 
 `./scripts/install.sh` ersetzt ein vorhandenes `~/.local/bin/mcedit` aus Moonlight Commander. Das `install.sh` von Moonlight Commander lässt dieses `mcedit` danach in Ruhe.
 
-Tasten im Editor: F1 Hilfe, F2 Sichern, F3 Block markieren, F4 Ersetzen, F5 Block kopieren, F6 Block verschieben, F7 Suchen (⇧F7 weiter), F8 Block löschen, Ctrl-Y Zeile löschen, F10/Esc Ende. Im Viewer: F2 Umbruch, F4 Hex, F5 Gehe zu Zeile, F8 Codierung, F9 Vorschau.
+Tasten im Editor: F1 Hilfe, F2 Sichern, F3 Block markieren, F4 Ersetzen, F5 Block kopieren, F6 Block verschieben, F7 Suchen (⇧F7 weiter), F8 Block löschen, F9 Vorschau bei Markdown und HTML, Ctrl-Y Zeile löschen, F10/Esc Ende. In der Vorschau ist der Text nicht bearbeitbar, F9 oder Esc führt zurück an dieselbe Stelle; gezeigt wird auch der noch nicht gesicherte Stand. Im Viewer: F2 Umbruch, F4 Hex, F5 Gehe zu Zeile, F8 Codierung, F9 Vorschau.
 
 Farbschema (Norton Blau, Dunkel, Hell) im Menü „Ansicht“. Die Oberfläche folgt der Systemsprache (Deutsch oder Englisch).
 
