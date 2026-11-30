@@ -2,7 +2,7 @@ import AppKit
 
 final class ClassicDialog: NSView, NSTextFieldDelegate {
     private struct Item {
-        enum Kind { case text, check, choice, button }
+        enum Kind { case text, check, choice, button, progress }
         let kind: Kind
         var title = ""
         var field: NSTextField?
@@ -11,6 +11,8 @@ final class ClassicDialog: NSView, NSTextFieldDelegate {
         var isCancel = false
         var checked = false
         var index = 0
+        var detail = ""
+        var fraction: Double?
     }
 
     private let dialogTitle: String
@@ -25,6 +27,7 @@ final class ClassicDialog: NSView, NSTextFieldDelegate {
     private let characterWidth = Theme.font.maximumAdvancement.width
     private let rowHeight: CGFloat = 22
     private let padding: CGFloat = 24
+    private var columns = 46
 
     init(title: String, message: String = "", warning: Bool = false) {
         dialogTitle = title
@@ -66,6 +69,24 @@ final class ClassicDialog: NSView, NSTextFieldDelegate {
 
     func addButton(_ title: String, isDefault: Bool = false, isCancel: Bool = false) {
         items.append(Item(kind: .button, title: title, isDefault: isDefault, isCancel: isCancel))
+    }
+
+    func addProgress() {
+        items.append(Item(kind: .progress))
+    }
+
+    func updateProgress(path: String, fraction: Double?, detail: String) {
+        guard let index = items.firstIndex(where: { $0.kind == .progress }) else { return }
+        items[index].title = path
+        items[index].fraction = fraction
+        items[index].detail = detail
+        needsDisplay = true
+    }
+
+    func interrupt() {
+        guard let panel = window as? ClassicPanel, NSApp.modalWindow === panel else { return }
+        result = nil
+        NSApp.abortModal()
     }
 
     func isChecked(_ itemIndex: Int) -> Bool { items[itemIndex].checked }
@@ -114,7 +135,7 @@ final class ClassicDialog: NSView, NSTextFieldDelegate {
         case .check: return "[\(item.checked ? "x" : " ")] \(item.title)"
         case .choice: return choiceText(item, option: item.options.isEmpty ? "" : item.options[item.index])
         case .button: return buttonText(item)
-        case .text: return item.title
+        case .text, .progress: return item.title
         }
     }
 
@@ -130,8 +151,9 @@ final class ClassicDialog: NSView, NSTextFieldDelegate {
 
     private func layoutDialog() {
         let longestMessage = message.components(separatedBy: "\n").map(\.count).max() ?? 0
-        let longestControl = items.filter { $0.kind != .button }.map(widestControlText).max() ?? 0
+        let longestControl = items.filter { ![.button, .progress].contains($0.kind) }.map(widestControlText).max() ?? 0
         let columns = min(max(46, dialogTitle.count + 8, min(longestMessage, 76), longestControl + 2), 76)
+        self.columns = columns
         let width = CGFloat(columns) * characterWidth + 2 * padding
         var y: CGFloat = 26
         textLines = []
@@ -157,6 +179,10 @@ final class ClassicDialog: NSView, NSTextFieldDelegate {
                 item.field?.frame = rect
                 if let field = item.field, field.superview == nil { addSubview(field) }
                 y += rowHeight + 6
+                index += 1
+            case .progress:
+                frames[index] = NSRect(x: padding, y: y, width: width - 2 * padding, height: 62)
+                y += 70
                 index += 1
             case .check, .choice:
                 frames[index] = NSRect(x: padding, y: y, width: CGFloat(controlText(item).count) * characterWidth, height: 20)
@@ -201,7 +227,11 @@ final class ClassicDialog: NSView, NSTextFieldDelegate {
         draw(title, at: NSPoint(x: titleRect.minX, y: 2), color: colors.text, bold: true)
         for (line, y) in textLines { draw(line, at: NSPoint(x: padding, y: y), color: colors.text) }
         for (label, y) in labels { draw(label, at: NSPoint(x: padding, y: y), color: colors.text) }
-        for (index, item) in items.enumerated() where item.kind != .text {
+        for (index, item) in items.enumerated() where item.kind == .progress {
+            guard let rect = frames[index] else { continue }
+            drawProgress(item, in: rect)
+        }
+        for (index, item) in items.enumerated() where ![.text, .progress].contains(item.kind) {
             guard let rect = frames[index] else { continue }
             let focused = index == focus
             if focused {
@@ -210,6 +240,25 @@ final class ClassicDialog: NSView, NSTextFieldDelegate {
             }
             draw(controlText(item), at: NSPoint(x: rect.minX, y: rect.minY + 2), color: focused ? colors.focusText : colors.text, bold: item.kind == .button && item.isDefault)
         }
+    }
+
+    private func drawProgress(_ item: Item, in rect: NSRect) {
+        var path = item.title
+        if path.count > columns { path = "…" + path.suffix(columns - 1) }
+        draw(path, at: NSPoint(x: rect.minX, y: rect.minY), color: colors.text)
+        let bar = NSRect(x: rect.minX, y: rect.minY + 24, width: rect.width, height: 16)
+        colors.fieldBackground.setFill()
+        bar.fill()
+        if let fraction = item.fraction {
+            colors.focusBackground.setFill()
+            NSRect(x: bar.minX, y: bar.minY, width: bar.width * CGFloat(min(max(fraction, 0), 1)), height: bar.height).fill()
+            let label = "\(Int(fraction * 100)) %"
+            let width = CGFloat(label.count) * characterWidth
+            draw(label, at: NSPoint(x: bar.midX - width / 2, y: bar.minY), color: colors.fieldText)
+        }
+        colors.border.setStroke()
+        NSBezierPath(rect: bar.insetBy(dx: 0.5, dy: 0.5)).stroke()
+        draw(item.detail, at: NSPoint(x: rect.minX, y: rect.minY + 46), color: colors.text)
     }
 
     private func draw(_ text: String, at point: NSPoint, color: NSColor, bold: Bool = false) {
@@ -227,7 +276,7 @@ final class ClassicDialog: NSView, NSTextFieldDelegate {
     }
 
     private func moveFocus(by delta: Int) {
-        focus = (focus + delta + items.count) % items.count
+        repeat { focus = (focus + delta + items.count) % items.count } while items[focus].kind == .progress
         applyFocus()
     }
 
@@ -249,6 +298,8 @@ final class ClassicDialog: NSView, NSTextFieldDelegate {
             needsDisplay = true
         case .choice, .text:
             if let defaultButton = items.firstIndex(where: { $0.kind == .button && $0.isDefault }) { finish(button: defaultButton) }
+        case .progress:
+            break
         }
     }
 

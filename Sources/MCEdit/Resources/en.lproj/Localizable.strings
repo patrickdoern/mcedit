@@ -120,6 +120,12 @@
 "Nach Updates suchen …" = "Check for Updates …";
 "Nein" = "No";
 "Später" = "Later";
+"„Aktualisieren“ lädt das Update in den Ordner „Downloads“, öffnet es und beendet Moonlight Edit. Danach die App auf „Applications“ ziehen." = "“Update” downloads the update to your Downloads folder, opens it and quits Moonlight Edit. Then drag the app onto “Applications”.";
+"Aktualisieren" = "Update";
+"Update wird geladen" = "Downloading Update";
+"Download fehlgeschlagen: %@" = "Download failed: %@";
+"GitHub antwortet mit Status %ld" = "GitHub responded with status %ld";
+"%@ von %@" = "%@ of %@";
 "Update verfügbar" = "Update Available";
 "Update-Prüfung fehlgeschlagen: %@" = "Update check failed: %@";
 "Update-Prüfung fehlgeschlagen: GitHub antwortet mit Status %ld" = "Update check failed: GitHub responded with status %ld";

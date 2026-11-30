@@ -1,6 +1,6 @@
 # ADR-0002: Moonlight Edit sucht nur mit Zustimmung nach Updates und zeigt dann nur einen Hinweis
 
-- Status: Accepted
+- Status: Superseded by ADR-0003
 - Datum: 2026-11-28
 
 ## Kontext
