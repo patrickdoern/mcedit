@@ -10,7 +10,7 @@ mcedit -v build.log
 
 `./scripts/bundle.sh` erzeugt `build/Moonlight Edit.app`, `./scripts/install.sh` installiert sie nach `/Applications/Moonlight Edit.app` und das Kommando `mcedit` nach `~/.local/bin`. `mcedit <Datei>…` öffnet zum Bearbeiten, eine noch nicht vorhandene Datei entsteht beim ersten Sichern; `mcedit -v <Datei>…` öffnet schreibgeschützt im Viewer. Release-DMG: `MCEDIT_SIGN_IDENTITY="Developer ID Application: …" MCEDIT_NOTARY_PROFILE=<notarytool-Profil> ./scripts/dist.sh` baut, signiert und notarisiert `build/mcedit.dmg`. Während der Entwicklung: `swift run MCEdit <Datei>`. Tests: `swift test`. Läuft ab macOS 14.
 
-`./scripts/install.sh` ersetzt ein vorhandenes `~/.local/bin/mcedit` aus Moonlight Commander. Das `install.sh` von Moonlight Commander lässt dieses `mcedit` danach in Ruhe.
+Wer die App per DMG installiert, legt das Kommando über das Menü Moonlight Edit → „Befehl mcedit installieren …“ nach `~/.local/bin`; die App bietet an, den Ordner in `~/.zshrc` zum `PATH` hinzuzufügen. Menüpunkt und `./scripts/install.sh` ersetzen ein vorhandenes `~/.local/bin/mcedit` aus Moonlight Commander. Moonlight Commander lässt dieses `mcedit` danach in Ruhe, auch über seinen Menüpunkt „Befehle mc und mcedit installieren …“.
 
 Tasten im Editor: F1 Hilfe, F2 Sichern, F3 Block markieren, F4 Ersetzen, F5 Block kopieren, F6 Block verschieben, F7 Suchen (⇧F7 weiter), F8 Block löschen, F9 Vorschau bei Markdown und HTML, Ctrl-Y Zeile löschen, F10/Esc Ende. In der Vorschau ist der Text nicht bearbeitbar, F9 oder Esc führt zurück an dieselbe Stelle; gezeigt wird auch der noch nicht gesicherte Stand. Im Viewer: F2 Umbruch, F4 Hex, F5 Gehe zu Zeile, F8 Codierung, F9 Vorschau.
 

@@ -21,6 +21,9 @@ enum MainMenu {
         let onLaunch = item(localized("Beim Start nach Updates suchen"), #selector(UpdateNotifier.toggleCheckOnLaunch(_:)))
         onLaunch.target = UpdateNotifier.shared
         menu.addItem(onLaunch)
+        let command = item(localized("Befehl mcedit installieren …"), #selector(CommandLineInstaller.install))
+        command.target = CommandLineInstaller.shared
+        menu.addItem(command)
         menu.addItem(.separator())
         menu.addItem(item(localized("Moonlight Edit ausblenden"), #selector(NSApplication.hide(_:)), "h"))
         menu.addItem(item(localized("Andere ausblenden"), #selector(NSApplication.hideOtherApplications(_:)), "h", [.command, .option]))

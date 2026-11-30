@@ -132,3 +132,14 @@
 "Version %@ ist verfügbar (installiert: %@)." = "Version %@ is available (installed: %@).";
 "Version unbekannt (Entwicklungsbuild)" = "Version unknown (development build)";
 "Dazu wird api.github.com kontaktiert. Es werden keine persönlichen Daten gesendet. Das lässt sich im Menü „Moonlight Edit“ jederzeit ändern." = "This contacts api.github.com. No personal data is sent. You can change this at any time in the “Moonlight Edit” menu.";
+"Befehl mcedit installieren …" = "Install mcedit Command …";
+"Befehl mcedit" = "mcedit Command";
+"Der Befehl ist nur in der gebündelten App enthalten (Entwicklungsbuild)." = "The command is only included in the bundled app (development build).";
+"mcedit nach ~/.local/bin installieren? Ein mcedit von Moonlight Commander wird ersetzt und öffnet danach Moonlight Edit." = "Install mcedit into ~/.local/bin? An mcedit from Moonlight Commander will be replaced and will open Moonlight Edit afterwards.";
+"Installieren" = "Install";
+"Installiert: %@" = "Installed: %@";
+"~/.local/bin/mcedit gehört zu einem anderen Editor und bleibt unverändert." = "~/.local/bin/mcedit belongs to another editor and is left unchanged.";
+"~/.local/bin steht noch nicht im PATH. Bitte in der Konfiguration der Shell ergänzen:" = "~/.local/bin is not in your PATH yet. Please add it to your shell configuration:";
+"~/.local/bin steht noch nicht im PATH. Eintrag in ~/.zshrc ergänzen?" = "~/.local/bin is not in your PATH yet. Add an entry to ~/.zshrc?";
+"Ergänzen" = "Add";
+"~/.zshrc ergänzt. Der Befehl steht in neuen Terminalfenstern bereit." = "~/.zshrc updated. The command is available in new terminal windows.";
